@@ -213,7 +213,7 @@ const Premise: React.FC<{ f: number }> = ({ f }) => {
           <div dir="ltr" style={{ flex: 1, fontFamily: LAT, fontWeight: 700, fontSize: 40, color: C.text, textAlign: 'left',
             background: 'rgba(0,0,0,.35)', borderRadius: 22, padding: '26px 28px', border: `1.5px solid ${copied ? C.green : 'rgba(111,210,255,.35)'}`,
             whiteSpace: 'nowrap', overflow: 'hidden' }}>
-            {LINK.slice(0, typed).replace('amine', '')}<span style={{ color: C.accent }}>{typed > LINK.length - 5 ? LINK.slice(LINK.length - 5, typed) : ''}</span>
+            {LINK.slice(0, Math.min(typed, LINK.length - 5))}<span style={{ color: C.accent }}>{typed > LINK.length - 5 ? LINK.slice(LINK.length - 5, typed) : ''}</span>
             <span style={{ opacity: caret ? 1 : 0, color: C.accent }}>|</span>
           </div>
           <div style={{ transform: `scale(${press})`, flex: 'none', width: 190, height: 100, borderRadius: 24, display: 'grid', placeItems: 'center',
