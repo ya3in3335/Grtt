@@ -19,7 +19,7 @@ const C = {
 };
 const AR = "'IBM Plex Sans Arabic', sans-serif";
 const LAT = "'Sora', sans-serif";
-const S = spec.scenes as Record<string, [number, number]>;
+const S = spec.scenes as unknown as Record<string, [number, number]>;
 const BEAT = spec.framesPerBeat;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -31,31 +31,65 @@ const Ltr: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> 
   <span dir="ltr" style={{ unicodeBidi: 'isolate', fontFamily: LAT, ...style }}>{children}</span>
 );
 
-/* ─────────── غلاف المشهد: دخول وخروج متداخلان ─────────── */
-const FADE = 14;
-const Scene: React.FC<{ at: [number, number]; last?: boolean; children: (f: number) => React.ReactNode }> = ({ at, last, children }) => {
+/* ─────────── غلاف المشهد: مسح قطري نظيف على الإيقاع ───────────
+   المشهد الجديد يُكشف بحافة قطرية تعبر من اليمين إلى اليسار (اتجاه القراءة)،
+   والقديم يتراجع قليلاً ويخفت تحته. لا ضبابية ولا تشويش. */
+const T = 12; // مدة الانتقال بالإطارات (ثلثا نبضة)
+const wipeEase = Easing.bezier(0.77, 0, 0.18, 1);
+const Scene: React.FC<{ at: [number, number]; first?: boolean; last?: boolean; children: (f: number) => React.ReactNode }> = ({ at, first, last, children }) => {
   const [a, b] = at;
+  const from = first ? a : a - T;
   return (
-    <Sequence from={a - FADE} durationInFrames={b - a + FADE}>
-      <SceneInner len={b - a} last={last}>{children}</SceneInner>
+    <Sequence from={from} durationInFrames={b - from + (last ? 0 : T)}>
+      <SceneInner len={b - a} lead={a - from} from={from} first={first} last={last}>{children}</SceneInner>
     </Sequence>
   );
 };
-const SceneInner: React.FC<{ len: number; last?: boolean; children: (f: number) => React.ReactNode }> = ({ len, last, children }) => {
-  const f = useCurrentFrame() - FADE; // 0 = بداية المشهد الفعلية
-  const op = Math.min(lerp(f, [-FADE, 0], [0, 1]), last ? 1 : lerp(f, [len - FADE, len], [1, 0]));
-  const blur = last ? lerp(f, [-FADE, 0], [12, 0]) : Math.max(lerp(f, [-FADE, 0], [12, 0]), lerp(f, [len - FADE, len], [0, 14]));
-  const sc = lerp(f, [-FADE, 0], [1.06, 1]) * (last ? 1 : lerp(f, [len - FADE, len], [1, 0.94]));
+const SceneInner: React.FC<{ len: number; lead: number; from: number; first?: boolean; last?: boolean; children: (f: number) => React.ReactNode }> = ({ len, lead, from, first, last, children }) => {
+  const f = useCurrentFrame() - lead; // 0 = بداية المشهد الفعلية
+  // دخول: قناع قطري يكبر من اليمين
+  const pin = first ? 1 : lerp(f, [-T, 0], [0, 1], wipeEase);
+  const x = pin * 160 - 30; // موضع الحافة بالنسبة المئوية (مع ميلان 30%)
+  const clip = pin >= 1 ? undefined : `polygon(${100 - x}% 0%, 100% 0%, 100% 100%, ${130 - x}% 100%)`;
+  // خروج: تراجع وخفوت تحت المشهد التالي
+  const pout = last ? 0 : lerp(f, [len - T, len + T], [0, 1], wipeEase);
   return (
-    <AbsoluteFill style={{ opacity: op, filter: blur > 0.2 ? `blur(${blur}px)` : undefined, transform: `scale(${sc})` }}>
-      {children(f)}
+    <AbsoluteFill style={{
+      clipPath: clip, WebkitClipPath: clip,
+      transform: `translateX(${-pout * 90}px) scale(${(1 - pout * 0.05) * (first ? 1 : lerp(f, [-T, 0], [1.05, 1], wipeEase))})`,
+      filter: pout > 0.01 ? `brightness(${1 - pout * 0.6})` : undefined,
+    }}>
+      <Background offset={from} />
+      {children(first ? f : f + T)}
+    </AbsoluteFill>
+  );
+};
+
+/* حافة ضوئية تعبر مع كل مسح */
+const WipeEdges: React.FC = () => {
+  const f = useCurrentFrame();
+  const cuts = [S.premise[0], S.slam[0], S.dash[0], S.steps[0], S.lockup[0]];
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
+      {cuts.map((c) => {
+        if (f < c - T || f > c + 2) return null;
+        const p = lerp(f, [c - T, c], [0, 1], wipeEase);
+        const x = p * 160 - 30;
+        const left = (100 - x) / 100 * 1080; // أعلى الحافة
+        return (
+          <div key={c} style={{ position: 'absolute', top: -200, left: left - 40 - 34, width: 80, height: 2320,
+            transform: 'skewX(9.58deg)', transformOrigin: '50% 0%',
+            background: `linear-gradient(90deg, transparent, rgba(111,210,255,.0) 20%, ${C.accent} 50%, rgba(255,255,255,.9) 52%, rgba(30,144,255,.0) 80%, transparent)`,
+            opacity: f > c ? lerp(f, [c, c + 2], [1, 0]) : 1, boxShadow: `0 0 80px 20px rgba(30,144,255,.45)`, mixBlendMode: 'screen' }} />
+        );
+      })}
     </AbsoluteFill>
   );
 };
 
 /* ─────────── خلفية: فراغ داكن + شبكة + هالات تتحرّك ─────────── */
-const Background: React.FC = () => {
-  const f = useCurrentFrame();
+const Background: React.FC<{ offset?: number }> = ({ offset = 0 }) => {
+  const f = useCurrentFrame() + offset; // زمن عام حتى لا تقفز الخلفية عند القطع
   const t = f / spec.fps;
   const pulse = 0.5 + 0.5 * Math.cos(((f % BEAT) / BEAT) * Math.PI * 2);
   return (
@@ -73,7 +107,7 @@ const Background: React.FC = () => {
         maskImage: 'radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%)',
         transform: 'perspective(900px) rotateX(18deg) scale(1.3)', transformOrigin: '50% 0%',
       }} />
-      <Dust />
+      <Dust f={f} />
     </AbsoluteFill>
   );
 };
@@ -82,8 +116,7 @@ const DUST = Array.from({ length: 46 }, (_, i) => ({
   x: random(`dx${i}`) * 1080, y: random(`dy${i}`) * 1920, r: 1 + random(`dr${i}`) * 2.6,
   s: 0.15 + random(`ds${i}`) * 0.6, o: 0.15 + random(`do${i}`) * 0.5,
 }));
-const Dust: React.FC = () => {
-  const f = useCurrentFrame();
+const Dust: React.FC<{ f: number }> = ({ f }) => {
   return (
     <AbsoluteFill>
       {DUST.map((d, i) => (
@@ -165,7 +198,7 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
         <Headline f={f} at={0} size={70}>كل يوم تسمع هاذي…</Headline>
       </div>
       <div style={{ width: 860, display: 'flex', flexDirection: 'column', gap: 34, marginTop: 120,
-        transform: `scale(${1 - squeeze * 0.12})`, filter: `blur(${squeeze * 6}px)`, opacity: 1 - squeeze * 0.75 }}>
+        transform: `scale(${1 - squeeze * 0.08})`, opacity: 1 - squeeze * 0.6 }}>
         {BUBBLES.map((b, i) => {
           const s = pop(f, b.at, fps, 11);
           const notif = lerp(f, [b.at, b.at + 4, b.at + 14], [0, 1, 0]);
@@ -237,8 +270,8 @@ const ORBS = Array.from({ length: 70 }, (_, i) => ({
 const Slam: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
   const s = spring({ frame: f - 6, fps, config: { damping: 9, stiffness: 120, mass: 1 } });
-  const flash = f < 6 ? 0 : lerp(f, [6, 16], [0.75, 0], Easing.out(Easing.quad));
-  const shake = f < 6 ? 0 : Math.sin(f * 2.3) * lerp(f, [6, 22], [18, 0]);
+  const flash = f < 6 ? 0 : lerp(f, [6, 14], [0.3, 0], Easing.out(Easing.quad));
+  
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', direction: 'rtl' }}>
       {[0, 10, 20].map((d, i) => {
@@ -253,14 +286,14 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
         const rr = o.r * (0.4 + 0.6 * s);
         return <div key={i} style={{ position: 'absolute', left: 540 + Math.cos(ang) * rr, top: 900 + Math.sin(ang) * rr * 0.45,
           width: o.sz, height: o.sz, borderRadius: '50%', background: o.z > 0.5 ? C.accent : C.primary, opacity: (0.3 + o.z * 0.7) * s,
-          filter: o.z < 0.3 ? 'blur(3px)' : undefined, boxShadow: `0 0 14px ${C.primary}` }} />;
+          boxShadow: `0 0 14px ${C.primary}` }} />;
       })}
       <div style={{ position: 'absolute', top: 470, width: '100%' }}>
         <Headline f={f} at={2} size={70} style={{ color: C.silver }}>عمولتك</Headline>
       </div>
       <div dir="ltr" style={{ position: 'absolute', top: 640, fontFamily: LAT, fontWeight: 800, fontSize: 380, lineHeight: 1, letterSpacing: -12,
-        transform: `translateX(${shake}px) scale(${0.2 + 0.8 * s})`, opacity: Math.min(1, s * 2),
-        filter: `drop-shadow(0 20px 70px rgba(30,144,255,.75)) blur(${Math.max(0, (1 - s) * 18)}px)`,
+        transform: `scale(${0.2 + 0.8 * s})`, opacity: Math.min(1, s * 2),
+        filter: 'drop-shadow(0 20px 70px rgba(30,144,255,.75))',
         ...gradText('#FFFFFF', C.accent), backgroundImage: `linear-gradient(180deg,#fff 20%, ${C.accent})` }}>10%</div>
       <div style={{ position: 'absolute', top: 1110, width: '100%' }}>
         <Headline f={f} at={30} size={60}>على كل مشروع يجي من رابطك</Headline>
@@ -271,7 +304,7 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
             padding: '18px 44px', borderRadius: 999, transform: `scale(${p})`, boxShadow: '0 18px 50px -12px rgba(255,180,80,.7)' }}>
             من قيمة المشروع كامل 💰</div>); })()}
       </div>
-      <AbsoluteFill style={{ background: '#fff', opacity: flash, mixBlendMode: 'screen' }} />
+      <AbsoluteFill style={{ background: C.primary, opacity: flash * 0.8, mixBlendMode: 'screen' }} />
     </AbsoluteFill>
   );
 };
@@ -426,12 +459,9 @@ const Lockup: React.FC<{ f: number }> = ({ f }) => {
 
 /* ─────────── تشطيب: حبيبات + تظليل ─────────── */
 const Finish: React.FC = () => {
-  const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
-      <AbsoluteFill style={{ backgroundImage: `url(${staticFile('grain.png')})`, backgroundSize: '512px 512px',
-        backgroundPosition: `${Math.floor(random(`gx${f}`) * 512)}px ${Math.floor(random(`gy${f}`) * 512)}px`, opacity: 0.07, mixBlendMode: 'overlay' }} />
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.4) 100%)' }} />
     </AbsoluteFill>
   );
 };
@@ -450,12 +480,13 @@ export const Ad: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.bg }}>
       <Background />
-      <Scene at={S.hook}>{(f) => <Hook f={f} />}</Scene>
+      <Scene at={S.hook} first>{(f) => <Hook f={f} />}</Scene>
       <Scene at={S.premise}>{(f) => <Premise f={f} />}</Scene>
       <Scene at={S.slam}>{(f) => <Slam f={f} />}</Scene>
       <Scene at={S.dash}>{(f) => <Dash f={f} />}</Scene>
       <Scene at={S.steps}>{(f) => <Steps f={f} />}</Scene>
       <Scene at={S.lockup} last>{(f) => <Lockup f={f} />}</Scene>
+      <WipeEdges />
       <Hud />
       <Finish />
     </AbsoluteFill>
