@@ -199,7 +199,7 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
         })}
       </div>
       <div style={{ position: 'absolute', top: 1330, width: '100%' }}>
-        <Headline f={f} at={L('h4')} size={80} style={gradText(C.gold, '#FF9F43')}>وانت… واش ربحت منها؟</Headline>
+        <Headline f={f} at={L('h4')} size={80} style={gradText(C.gold, '#FF9F43')}>وانت، علاش ما تستافدش؟</Headline>
       </div>
     </AbsoluteFill>
   );
@@ -283,7 +283,7 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
         {(() => { const p = pop(f, L('s3'), fps, 12); return (
           <div style={{ fontFamily: AR, fontWeight: 700, fontSize: 46, color: C.bg, background: `linear-gradient(135deg, ${C.gold}, #FF9F43)`,
             padding: '18px 44px', borderRadius: 999, transform: `scale(${p})`, boxShadow: '0 18px 50px -12px rgba(255,180,80,.7)' }}>
-            من قيمة المشروع كامل 💰</div>); })()}
+            على المشاريع المدفوعة فعلاً ✓</div>); })()}
       </div>
       <AbsoluteFill style={{ background: 'rgba(111,210,255,1)', opacity: flash * 0.35 }} />
     </AbsoluteFill>
@@ -297,15 +297,14 @@ const Dash: React.FC<{ f: number }> = ({ f }) => {
   const card = pop(f, L('d0') + 6, fps, 15);
   const k = (to: number, a: number, b: number) => lerp(f, [a, b], [0, to], Easing.out(Easing.cubic));
   const tiles = [
-    { icon: '👀', label: 'زيارات', v: fmt(k(248, L('d0') + 20, L('d1'))), c: C.accent },
-    { icon: '📩', label: 'طلبات', v: fmt(k(7, L('d0') + 28, L('d1') + 8)), c: C.primary },
+    { icon: '👀', label: 'زيارات', v: fmt(k(36, L('d0') + 20, L('d1'))), c: C.accent },
+    { icon: '📩', label: 'طلبات', v: fmt(k(3, L('d0') + 28, L('d2') + 8)), c: C.primary },
   ];
-  const money = k(45000, L('d0') + 36, L('d2') + 16);
-  const toast = (at: number) => { const p = pop(f, at, fps, 14); return { transform: `translateX(${(1 - p) * -700}px)`, opacity: p }; };
+    const toast = (at: number) => { const p = pop(f, at, fps, 14); return { transform: `translateX(${(1 - p) * -700}px)`, opacity: p }; };
   return (
     <AbsoluteFill style={{ alignItems: 'center', direction: 'rtl' }}>
       <div style={{ position: 'absolute', top: 330, width: '100%' }}>
-        <Headline f={f} at={0} size={72}>لوحتك تحسب <span style={gradText()}>كلش</span> مباشرة</Headline>
+        <Headline f={f} at={L('d0')} size={68}>تتبّع زياراتك وطلباتك <span style={gradText()}>مباشرة</span></Headline>
       </div>
       <div style={{ position: 'absolute', top: 560, width: 900, ...glass, padding: 44,
         transform: `translateY(${(1 - card) * 110}px) scale(${0.94 + 0.06 * card})`, opacity: Math.min(1, card * 1.3) }}>
@@ -329,28 +328,32 @@ const Dash: React.FC<{ f: number }> = ({ f }) => {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 24, borderRadius: 28, padding: '30px 34px', background: 'linear-gradient(135deg, rgba(255,211,110,.16), rgba(255,159,67,.06))',
-          border: '1.5px solid rgba(255,211,110,.35)' }}>
-          <div style={{ fontFamily: AR, fontSize: 32, color: C.gold, fontWeight: 600 }}>💰 عمولتك</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, justifyContent: 'flex-start' }}>
-            <Ltr style={{ fontWeight: 800, fontSize: 116, color: '#fff', lineHeight: 1.15 }}>{fmt(money)}</Ltr>
-            <span style={{ fontFamily: AR, fontWeight: 700, fontSize: 48, color: C.gold }}>دج</span>
-          </div>
-          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', height: 90, marginTop: 10, direction: 'ltr' }}>
-            {Array.from({ length: 14 }, (_, i) => {
-              const h = (0.25 + 0.75 * (i / 13) ** 1.4 + 0.15 * random(`bar${i}`)) * lerp(f, [L('d0') + 36 + i * 4, L('d0') + 56 + i * 4], [0, 1]);
-              return <div key={i} style={{ flex: 1, height: `${Math.min(100, h * 100)}%`, borderRadius: 8, background: `linear-gradient(180deg, ${C.gold}, rgba(255,159,67,.4))` }} />;
-            })}
-          </div>
+        <div style={{ marginTop: 24, borderRadius: 28, padding: '26px 30px', background: 'rgba(0,0,0,.3)', border: '1.5px solid rgba(255,255,255,.08)' }}>
+          <div style={{ fontFamily: AR, fontSize: 30, color: C.muted, fontWeight: 600, marginBottom: 14 }}>📋 حالة طلباتك</div>
+          {[
+            { at: L('d0') + 40, t: 'الطلب 1', s: 'قيد الدراسة', c: C.gold },
+            { at: L('d1') + 4, t: 'الطلب 2', s: 'تمّ التواصل', c: C.accent },
+            { at: L('d2') + 4, t: 'الطلب 3', s: 'جديد', c: C.green },
+          ].map((r) => {
+            const p = pop(f, r.at, fps, 14);
+            return (
+              <div key={r.t} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0',
+                borderTop: '1px solid rgba(255,255,255,.07)', opacity: Math.min(1, p * 1.3), transform: `translateY(${(1 - p) * 24}px)` }}>
+                <span style={{ fontFamily: AR, fontWeight: 600, fontSize: 36, color: C.text }}>{r.t}</span>
+                <span style={{ fontFamily: AR, fontWeight: 600, fontSize: 30, color: r.c, padding: '6px 20px', borderRadius: 999,
+                  border: `1.5px solid ${r.c}55`, background: `${r.c}18` }}>{r.s}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
       <div style={{ position: 'absolute', top: 1390, width: 900, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {[{ at: L('d1'), t: '🔔 طلب جديد جا من رابطك' }, { at: L('d2'), t: '✅ مشروع تأكّد — العمولة تحسبت' }].map((x) => (
+        {[{ at: L('d1'), t: '🔔 طلب جديد جا من رابطك' }, { at: L('d2'), t: '📋 وتتابع حالة كل طلب' }].map((x) => (
           <div key={x.at} style={{ ...glass, borderRadius: 26, padding: '20px 30px', fontFamily: AR, fontWeight: 600, fontSize: 36, color: C.text, ...toast(x.at) }}>{x.t}</div>
         ))}
       </div>
-      <div style={{ position: 'absolute', top: 1640, width: '100%', textAlign: 'center', fontFamily: AR, fontSize: 24, color: C.muted, opacity: lerp(f, [20, 40], [0, 0.8]) }}>
-        * أرقام توضيحية
+      <div style={{ position: 'absolute', top: 1640, width: '100%', textAlign: 'center', fontFamily: AR, fontSize: 30, color: C.silver, opacity: lerp(f, [20, 40], [0, 0.9]) }}>
+        * مثال توضيحي
       </div>
     </AbsoluteFill>
   );
@@ -360,7 +363,7 @@ const Dash: React.FC<{ f: number }> = ({ f }) => {
 const STEPS = [
   { n: '1', icon: '📲', t: 'سجّل بلاش', d: 'في دقيقة، بالإيميل ولا Google' },
   { n: '2', icon: '📤', t: 'بارطاجي رابطك', d: 'واتساب، فيسبوك، ستوري…' },
-  { n: '3', icon: '💸', t: 'اقبض عمولتك', d: 'كي يخلّص الزبون، تخلّص نتا' },
+  { n: '3', icon: '💳', t: 'عمولتك بعد الدفع', d: 'كي يخلّص الزبون الدفعة الأولى' },
 ];
 const Steps: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
@@ -389,8 +392,8 @@ const Steps: React.FC<{ f: number }> = ({ f }) => {
           );
         })}
       </div>
-      <div style={{ position: 'absolute', top: 1340, width: '100%', display: 'flex', justifyContent: 'center', gap: 18 }}>
-        {['بلا رأس مال', 'بلا خبرة', 'بلا سقف'].map((t, i) => {
+      <div style={{ position: 'absolute', top: 1320, left: 60, right: 60, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 18 }}>
+        {['التسجيل مجاني', 'حنا نتكفّلو بالزبون', 'تتبّع مباشر'].map((t, i) => {
           const p = pop(f, L('t4') + Math.round(i * DUR.t4 / 3), fps, 11);
           return <div key={t} style={{ fontFamily: AR, fontWeight: 600, fontSize: 38, color: C.text, padding: '16px 30px', borderRadius: 999,
             border: '1.5px solid rgba(59,227,138,.45)', background: 'rgba(59,227,138,.1)', transform: `scale(${p})` }}>
@@ -433,6 +436,10 @@ const Lockup: React.FC<{ f: number }> = ({ f }) => {
             background: `linear-gradient(135deg, ${C.primary}, ${C.deep})`, boxShadow: `0 18px 50px -10px ${C.primary}`, transform: `scale(${p})` }}>
             برنامج الوسطاء · التسجيل بلاش</div>); })()}
         <Ltr style={{ fontWeight: 700, fontSize: 56, color: C.text, opacity: lerp(f, [L('l2'), L('l2') + 10], [0, 1]) }}>appnovadz.com</Ltr>
+        <div style={{ marginTop: 26, maxWidth: 900, textAlign: 'center', fontFamily: AR, fontWeight: 600, fontSize: 34, lineHeight: 1.6, color: C.text,
+          opacity: lerp(f, [L('l1'), L('l1') + 14], [0, 0.95]) }}>
+          العمولة تُحسب على المشاريع المدفوعة فعلاً، بعد الدفعة الأولى من الزبون. الشروط كاملة في الموقع.
+        </div>
       </div>
     </AbsoluteFill>
   );

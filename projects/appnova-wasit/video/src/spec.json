@@ -5,31 +5,31 @@
  "bpm": 100,
  "framesPerBeat": 18,
  "framesPerBar": 72,
- "durationInFrames": 1584,
+ "durationInFrames": 1652,
  "scenes": {
   "hook": [
    0,
-   266
+   274
   ],
   "premise": [
-   266,
-   459
+   274,
+   467
   ],
   "slam": [
-   459,
-   653
+   467,
+   674
   ],
   "dash": [
-   653,
-   872
+   674,
+   888
   ],
   "steps": [
-   872,
-   1325
+   888,
+   1393
   ],
   "lockup": [
-   1325,
-   1584
+   1393,
+   1652
   ]
  }
 }

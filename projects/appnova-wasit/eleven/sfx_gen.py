@@ -76,9 +76,11 @@ add(pop(1300), AT['s3'], 0.8)
 
 # اللوحة: دخول + عدّاد + إشعارات
 d0 = AT['d0']; add(soft_whoosh(0.5), d0 + 6 / FPS - 0.2, 0.7)
-t = d0 + 36 / FPS
-while t < AT['d2'] + 16 / FPS:
-    add(coin(), t, 0.22); t += 0.11
+# عدّاد الزيارات والطلبات: نقرات خفيفة (بلا صوت نقود)
+t = d0 + 20 / FPS
+while t < AT['d1']:
+    add(tick(), t, 0.25); t += 0.16
+for k, off in (('d0', 40), ('d1', 4), ('d2', 4)): add(pop(850), AT[k] + off / FPS, 0.45)  # أسطر حالة الطلبات
 for k in ('d1', 'd2'): add(chime(), AT[k], 0.75)
 
 # الخطوات
@@ -88,7 +90,7 @@ for i in range(3): add(pop(1200 + i * 150), AT['t4'] + i * DUR['t4'] / 3, 0.7)
 # الختام: الشعار، الرمز، الدعوة
 a = SC['lockup'][0]; add(M.impact(1.6) * 0.6, a, 0.7)
 add(M.riser(0.6), AT['l0'] + 12 / FPS - 0.6, 0.4); add(chime((84, 88, 91)), AT['l0'] + 12 / FPS, 0.6)
-add(pop(1000), AT['l1'], 0.7); add(coin(), AT['l2'], 0.6)
+add(pop(1000), AT['l1'], 0.7); add(pop(1250), AT['l2'], 0.5)
 
 out = M.reverb(trk.buf, 1.2, 0.15)
 out = out / max(1e-6, np.abs(out).max()) * 0.89
