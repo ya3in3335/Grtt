@@ -22,6 +22,15 @@ from a real failure — follow the order, do not skip the checks.
   - Dashboards show activity (visits, requests, statuses), not money.
 - Write the claim checklist into the README and re-check it before delivery.
 
+## 1b. Read "realistic" correctly — and ask before spending
+- «واقعي» from this user means **realistic UI and cards** (a believable phone, status bar,
+  keyboard, system notification, app screens, light/shadow), **not photos of people**.
+  Do not generate people/scene imagery unless explicitly asked.
+- Any paid generation beyond the voiceover (images ~818 credits each, video ~14k per 5 s):
+  run `estimate_only` first and ask the user with the numbers.
+- Seedream returns 16:9 even when the prompt says vertical — plan crops/pans or pick a
+  model whose aspect can be set.
+
 ## 2. Voice first, then the timeline
 
 The voice decides the timing; the visuals follow it — never squeeze speech into fixed scenes.
@@ -30,9 +39,12 @@ The voice decides the timing; the visuals follow it — never squeeze speech int
    UI labels (button text, names above chat bubbles, footnotes).
 2. Pick the voice with `creative_list_voices` (languages=['ar'], accent algerian).
    Proven: **Amin – Algerian Darija** `wZ6E1XvJnMjmRvpvp2vY`, model `eleven_v4`.
-3. Generate the **whole script in ONE generation** (`generations_count: 1`) with
-   `[long pause]` between lines — consistent delivery, one charge. Never retry a
-   generation call; it charges again.
+3. Generate the **whole script in ONE generation** (`generations_count: 1`). Never retry
+   a generation call; it charges again.
+   **Smoothest result: keep the take continuous** — no `[long pause]`, no cutting into
+   clips, no inserted gaps. Place the whole file once and drive the visuals from
+   faster-whisper `word_timestamps` (map script words to Whisper words by cumulative
+   character position). Cutting + re-spacing lines is what made earlier versions choppy.
 4. Split: `silencedetect` (noise=-40dB, d=0.2) + faster-whisper `word_timestamps`
    to pick the true line boundaries (some `[long pause]` come out short).
    Cut with `-ss/-t` **before** `-i` and `asetpts=PTS-STARTPTS`, else fades land
