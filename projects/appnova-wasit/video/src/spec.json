@@ -1,0 +1,3 @@
+{ "width": 1080, "height": 1920, "fps": 30, "bpm": 100, "framesPerBeat": 18, "framesPerBar": 72,
+  "durationInFrames": 864,
+  "scenes": { "hook": [0, 144], "premise": [144, 288], "slam": [288, 432], "dash": [432, 576], "steps": [576, 720], "lockup": [720, 864] } }
