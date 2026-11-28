@@ -86,7 +86,7 @@ const Background: React.FC<{ offset?: number }> = ({ offset = 0 }) => {
         backgroundSize: '72px 72px', backgroundPosition: `0 ${(f * 0.6) % 72}px`,
         WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%)',
         maskImage: 'radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%)',
-        transform: 'perspective(900px) rotateX(18deg) scale(1.3)', transformOrigin: '50% 0%',
+        
       }} />
       <Dust f={f} />
     </AbsoluteFill>
@@ -221,7 +221,7 @@ const Premise: React.FC<{ f: number }> = ({ f }) => {
         <Headline f={f} at={L('p1')} size={128} style={{ ...gradText(), fontWeight: 700 }}>عطيه رابطك.</Headline>
       </div>
       <div style={{ position: 'absolute', top: 900, width: 900, ...glass, padding: 40,
-        transform: `translateY(${(1 - cardIn) * 120}px) rotateX(${(1 - cardIn) * 30}deg)`, opacity: cardIn }}>
+        transform: `translateY(${(1 - cardIn) * 90}px) scale(${0.94 + 0.06 * cardIn})`, opacity: Math.min(1, cardIn * 1.3) }}>
         <div style={{ fontFamily: AR, fontWeight: 600, fontSize: 32, color: C.muted, marginBottom: 20 }}>🔗 رابطك الخاص</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
           <div dir="ltr" style={{ flex: 1, fontFamily: LAT, fontWeight: 700, fontSize: 40, color: C.text, textAlign: 'left',
@@ -308,7 +308,7 @@ const Dash: React.FC<{ f: number }> = ({ f }) => {
         <Headline f={f} at={0} size={72}>لوحتك تحسب <span style={gradText()}>كلش</span> مباشرة</Headline>
       </div>
       <div style={{ position: 'absolute', top: 560, width: 900, ...glass, padding: 44,
-        transform: `perspective(1400px) rotateX(${(1 - card) * 25}deg) translateY(${(1 - card) * 150}px)`, opacity: card }}>
+        transform: `translateY(${(1 - card) * 110}px) scale(${0.94 + 0.06 * card})`, opacity: Math.min(1, card * 1.3) }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 34 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
             <div style={{ width: 84, height: 84, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: 40, fontFamily: AR, fontWeight: 700,
@@ -374,7 +374,7 @@ const Steps: React.FC<{ f: number }> = ({ f }) => {
           const p = pop(f, L(`t${i + 1}`), fps, 13);
           return (
             <div key={s.n} style={{ ...glass, display: 'flex', alignItems: 'center', gap: 34, padding: '34px 40px',
-              transform: `translateX(${(1 - p) * 900}px) rotate(${(1 - p) * 6}deg)`, opacity: Math.min(1, p * 1.5) }}>
+              transform: `translateX(${(1 - p) * 140}px)`, opacity: Math.min(1, p * 1.4) }}>
               <div style={{ flex: 'none', width: 120, height: 120, borderRadius: 34, display: 'grid', placeItems: 'center', fontSize: 62,
                 background: `linear-gradient(135deg, rgba(30,144,255,.35), rgba(111,210,255,.08))`, border: '1.5px solid rgba(111,210,255,.35)', position: 'relative' }}>
                 {s.icon}
