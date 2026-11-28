@@ -1,3 +1,35 @@
-{ "width": 1080, "height": 1920, "fps": 30, "bpm": 100, "framesPerBeat": 18, "framesPerBar": 72,
-  "durationInFrames": 864,
-  "scenes": { "hook": [0, 144], "premise": [144, 288], "slam": [288, 432], "dash": [432, 576], "steps": [576, 720], "lockup": [720, 864] } }
+{
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "bpm": 100,
+ "framesPerBeat": 18,
+ "framesPerBar": 72,
+ "durationInFrames": 1650,
+ "scenes": {
+  "hook": [
+   0,
+   266
+  ],
+  "premise": [
+   266,
+   463
+  ],
+  "slam": [
+   463,
+   661
+  ],
+  "dash": [
+   661,
+   884
+  ],
+  "steps": [
+   884,
+   1335
+  ],
+  "lockup": [
+   1335,
+   1650
+  ]
+ }
+}

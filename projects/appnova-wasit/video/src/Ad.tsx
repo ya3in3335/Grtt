@@ -11,6 +11,7 @@ import '@fontsource/ibm-plex-sans-arabic/latin-700.css';
 import '@fontsource/sora/latin-700.css';
 import '@fontsource/sora/latin-800.css';
 import spec from './spec.json';
+import cues from './cues.json';
 
 /* ─────────── هوية Appnova (من assets/css/style.css في مستودع الموقع) ─────────── */
 const C = {
@@ -21,6 +22,11 @@ const AR = "'IBM Plex Sans Arabic', sans-serif";
 const LAT = "'Sora', sans-serif";
 const S = spec.scenes as unknown as Record<string, [number, number]>;
 const BEAT = spec.framesPerBeat;
+/* توقيت كل نص = لحظة نطقه (cues.json يبنيه build_cues.py من أطوال جمل الصوت) */
+const CUE = cues.at as Record<string, number>;
+const DUR = cues.dur as Record<string, number>;
+const SCENE_OF: Record<string, string> = { h: 'hook', p: 'premise', s: 'slam', d: 'dash', t: 'steps', l: 'lockup' };
+const L = (k: string) => CUE[k] - S[SCENE_OF[k[0]]][0] + (k[0] === 'h' ? 0 : 12); // إطار محلي داخل المشهد
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const lerp = (f: number, i: number[], o: number[], e = ease) =>
@@ -185,17 +191,17 @@ const Headline: React.FC<{ f: number; at: number; size?: number; children: React
 
 /* ═════════════ المشهد 1: الصيد — رسائل يسمعها كل واحد ═════════════ */
 const BUBBLES = [
-  { at: 16, text: 'تعرف واحد يدير سيت ويب؟ 🙏', who: 'خالد' },
-  { at: 38, text: 'حاب ندير تطبيق لمحلّي…', who: 'سارة' },
-  { at: 60, text: 'شكون يقدر يديرلي موقع؟', who: 'ياسين' },
+  { at: L('h1'), text: 'تعرف واحد يدير سيت ويب؟ 🙏', who: 'خالد' },
+  { at: L('h2'), text: 'حاب ندير تطبيق لمحلّي…', who: 'سارة' },
+  { at: L('h3'), text: 'شكون يقدر يديرلي موقع؟', who: 'ياسين' },
 ];
 const Hook: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
-  const squeeze = lerp(f, [104, 130], [0, 1]);
+  const squeeze = lerp(f, [L('h4') - 6, L('h4') + 20], [0, 1]);
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', direction: 'rtl' }}>
       <div style={{ position: 'absolute', top: 330, width: '100%' }}>
-        <Headline f={f} at={0} size={70}>كل يوم تسمع هاذي…</Headline>
+        <Headline f={f} at={L('h0')} size={70}>كل يوم تسمع هاذي…</Headline>
       </div>
       <div style={{ width: 860, display: 'flex', flexDirection: 'column', gap: 34, marginTop: 120,
         transform: `scale(${1 - squeeze * 0.08})`, opacity: 1 - squeeze * 0.6 }}>
@@ -218,7 +224,7 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
         })}
       </div>
       <div style={{ position: 'absolute', top: 1330, width: '100%' }}>
-        <Headline f={f} at={100} size={80} style={gradText(C.gold, '#FF9F43')}>وانت… واش ربحت منها؟</Headline>
+        <Headline f={f} at={L('h4')} size={80} style={gradText(C.gold, '#FF9F43')}>وانت… واش ربحت منها؟</Headline>
       </div>
     </AbsoluteFill>
   );
@@ -228,16 +234,16 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
 const LINK = 'appnovadz.com/?ref=amine';
 const Premise: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
-  const typed = Math.floor(lerp(f, [52, 96], [0, LINK.length], Easing.linear));
-  const cardIn = pop(f, 40, fps, 14);
-  const copied = f >= 106;
-  const press = lerp(f, [100, 104, 110], [1, 0.9, 1]);
+  const typed = Math.floor(lerp(f, [L('p1') + 22, L('p1') + 58], [0, LINK.length], Easing.linear));
+  const cardIn = pop(f, L('p1') + 10, fps, 14);
+  const copied = f >= L('p1') + 66;
+  const press = lerp(f, [L('p1') + 60, L('p1') + 64, L('p1') + 70], [1, 0.9, 1]);
   const caret = Math.floor(f / 8) % 2 === 0 && !copied;
   return (
     <AbsoluteFill style={{ alignItems: 'center', direction: 'rtl' }}>
       <div style={{ position: 'absolute', top: 400, width: '100%' }}>
-        <Headline f={f} at={0} size={64} style={{ color: C.muted }}>ما تعطيهش نصيحة بلاش…</Headline>
-        <Headline f={f} at={20} size={128} style={{ ...gradText(), fontWeight: 700 }}>عطيه رابطك.</Headline>
+        <Headline f={f} at={L('p0')} size={64} style={{ color: C.muted }}>ما تعطيهش نصيحة بلاش…</Headline>
+        <Headline f={f} at={L('p1')} size={128} style={{ ...gradText(), fontWeight: 700 }}>عطيه رابطك.</Headline>
       </div>
       <div style={{ position: 'absolute', top: 900, width: 900, ...glass, padding: 40,
         transform: `translateY(${(1 - cardIn) * 120}px) rotateX(${(1 - cardIn) * 30}deg)`, opacity: cardIn }}>
@@ -256,7 +262,7 @@ const Premise: React.FC<{ f: number }> = ({ f }) => {
         </div>
       </div>
       <div style={{ position: 'absolute', top: 1260, width: '100%' }}>
-        <Headline f={f} at={112} size={52} style={{ color: C.silver }}>وحنا نتكفّلو بالباقي 🤝</Headline>
+        <Headline f={f} at={L('p2')} size={52} style={{ color: C.silver }}>وحنا نتكفّلو بالباقي 🤝</Headline>
       </div>
     </AbsoluteFill>
   );
@@ -269,13 +275,13 @@ const ORBS = Array.from({ length: 70 }, (_, i) => ({
 }));
 const Slam: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
-  const s = spring({ frame: f - 6, fps, config: { damping: 9, stiffness: 120, mass: 1 } });
-  const flash = f < 6 ? 0 : lerp(f, [6, 14], [0.3, 0], Easing.out(Easing.quad));
+  const s = spring({ frame: f - L('s1'), fps, config: { damping: 9, stiffness: 120, mass: 1 } });
+  const flash = f < L('s1') ? 0 : lerp(f, [L('s1'), L('s1') + 8], [0.3, 0], Easing.out(Easing.quad));
   
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', direction: 'rtl' }}>
       {[0, 10, 20].map((d, i) => {
-        const p = f < 6 + d ? 0 : lerp(f, [6 + d, 50 + d], [0, 1], Easing.out(Easing.cubic));
+        const p = f < L('s1') + d ? 0 : lerp(f, [L('s1') + d, L('s1') + 44 + d], [0, 1], Easing.out(Easing.cubic));
         return <div key={i} style={{ position: 'absolute', top: 960 - 60, left: 540, width: 0, height: 0 }}>
           <div style={{ position: 'absolute', left: -p * 700, top: -p * 700, width: p * 1400, height: p * 1400, borderRadius: '50%',
             border: `${6 - i * 1.5}px solid rgba(111,210,255,${(1 - p) * 0.7})` }} />
@@ -289,17 +295,17 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
           boxShadow: `0 0 14px ${C.primary}` }} />;
       })}
       <div style={{ position: 'absolute', top: 470, width: '100%' }}>
-        <Headline f={f} at={2} size={70} style={{ color: C.silver }}>عمولتك</Headline>
+        <Headline f={f} at={L('s0')} size={70} style={{ color: C.silver }}>عمولتك</Headline>
       </div>
       <div dir="ltr" style={{ position: 'absolute', top: 640, fontFamily: LAT, fontWeight: 800, fontSize: 380, lineHeight: 1, letterSpacing: -12,
         transform: `scale(${0.2 + 0.8 * s})`, opacity: Math.min(1, s * 2),
         filter: 'drop-shadow(0 20px 70px rgba(30,144,255,.75))',
         ...gradText('#FFFFFF', C.accent), backgroundImage: `linear-gradient(180deg,#fff 20%, ${C.accent})` }}>10%</div>
       <div style={{ position: 'absolute', top: 1110, width: '100%' }}>
-        <Headline f={f} at={30} size={60}>على كل مشروع يجي من رابطك</Headline>
+        <Headline f={f} at={L('s2')} size={60}>على كل مشروع يجي من رابطك</Headline>
       </div>
       <div style={{ position: 'absolute', top: 1260, width: '100%', display: 'flex', justifyContent: 'center' }}>
-        {(() => { const p = pop(f, 64, fps, 12); return (
+        {(() => { const p = pop(f, L('s3'), fps, 12); return (
           <div style={{ fontFamily: AR, fontWeight: 700, fontSize: 46, color: C.bg, background: `linear-gradient(135deg, ${C.gold}, #FF9F43)`,
             padding: '18px 44px', borderRadius: 999, transform: `scale(${p})`, boxShadow: '0 18px 50px -12px rgba(255,180,80,.7)' }}>
             من قيمة المشروع كامل 💰</div>); })()}
@@ -313,13 +319,13 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 const Dash: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
-  const card = pop(f, 8, fps, 15);
+  const card = pop(f, L('d0') + 6, fps, 15);
   const k = (to: number, a: number, b: number) => lerp(f, [a, b], [0, to], Easing.out(Easing.cubic));
   const tiles = [
-    { icon: '👀', label: 'زيارات', v: fmt(k(248, 22, 90)), c: C.accent },
-    { icon: '📩', label: 'طلبات', v: fmt(k(7, 30, 96)), c: C.primary },
+    { icon: '👀', label: 'زيارات', v: fmt(k(248, L('d0') + 20, L('d1'))), c: C.accent },
+    { icon: '📩', label: 'طلبات', v: fmt(k(7, L('d0') + 28, L('d1') + 8)), c: C.primary },
   ];
-  const money = k(45000, 40, 112);
+  const money = k(45000, L('d0') + 36, L('d2') + 16);
   const toast = (at: number) => { const p = pop(f, at, fps, 14); return { transform: `translateX(${(1 - p) * -700}px)`, opacity: p }; };
   return (
     <AbsoluteFill style={{ alignItems: 'center', direction: 'rtl' }}>
@@ -357,14 +363,14 @@ const Dash: React.FC<{ f: number }> = ({ f }) => {
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', height: 90, marginTop: 10, direction: 'ltr' }}>
             {Array.from({ length: 14 }, (_, i) => {
-              const h = (0.25 + 0.75 * (i / 13) ** 1.4 + 0.15 * random(`bar${i}`)) * lerp(f, [40 + i * 4, 60 + i * 4], [0, 1]);
+              const h = (0.25 + 0.75 * (i / 13) ** 1.4 + 0.15 * random(`bar${i}`)) * lerp(f, [L('d0') + 36 + i * 4, L('d0') + 56 + i * 4], [0, 1]);
               return <div key={i} style={{ flex: 1, height: `${Math.min(100, h * 100)}%`, borderRadius: 8, background: `linear-gradient(180deg, ${C.gold}, rgba(255,159,67,.4))` }} />;
             })}
           </div>
         </div>
       </div>
       <div style={{ position: 'absolute', top: 1390, width: 900, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {[{ at: 66, t: '🔔 طلب جديد جا من رابطك' }, { at: 92, t: '✅ مشروع تأكّد — العمولة تحسبت' }].map((x) => (
+        {[{ at: L('d1'), t: '🔔 طلب جديد جا من رابطك' }, { at: L('d2'), t: '✅ مشروع تأكّد — العمولة تحسبت' }].map((x) => (
           <div key={x.at} style={{ ...glass, borderRadius: 26, padding: '20px 30px', fontFamily: AR, fontWeight: 600, fontSize: 36, color: C.text, ...toast(x.at) }}>{x.t}</div>
         ))}
       </div>
@@ -386,11 +392,11 @@ const Steps: React.FC<{ f: number }> = ({ f }) => {
   return (
     <AbsoluteFill style={{ alignItems: 'center', direction: 'rtl' }}>
       <div style={{ position: 'absolute', top: 340, width: '100%' }}>
-        <Headline f={f} at={0} size={84}><span style={gradText()}>3 خطوات</span> برك</Headline>
+        <Headline f={f} at={L('t0')} size={84}><span style={gradText()}>3 خطوات</span> برك</Headline>
       </div>
       <div style={{ position: 'absolute', top: 560, width: 900, display: 'flex', flexDirection: 'column', gap: 30 }}>
         {STEPS.map((s, i) => {
-          const p = pop(f, 10 + i * BEAT, fps, 13);
+          const p = pop(f, L(`t${i + 1}`), fps, 13);
           return (
             <div key={s.n} style={{ ...glass, display: 'flex', alignItems: 'center', gap: 34, padding: '34px 40px',
               transform: `translateX(${(1 - p) * 900}px) rotate(${(1 - p) * 6}deg)`, opacity: Math.min(1, p * 1.5) }}>
@@ -410,7 +416,7 @@ const Steps: React.FC<{ f: number }> = ({ f }) => {
       </div>
       <div style={{ position: 'absolute', top: 1340, width: '100%', display: 'flex', justifyContent: 'center', gap: 18 }}>
         {['بلا رأس مال', 'بلا خبرة', 'بلا سقف'].map((t, i) => {
-          const p = pop(f, 76 + i * 8, fps, 11);
+          const p = pop(f, L('t4') + Math.round(i * DUR.t4 / 3), fps, 11);
           return <div key={t} style={{ fontFamily: AR, fontWeight: 600, fontSize: 38, color: C.text, padding: '16px 30px', borderRadius: 999,
             border: '1.5px solid rgba(59,227,138,.45)', background: 'rgba(59,227,138,.1)', transform: `scale(${p})` }}>
             <span style={{ color: C.green }}>✓</span> {t}</div>;
@@ -424,7 +430,7 @@ const Steps: React.FC<{ f: number }> = ({ f }) => {
 const Lockup: React.FC<{ f: number }> = ({ f }) => {
   const { fps } = useVideoConfig();
   const mark = pop(f, 0, fps, 12);
-  const qr = pop(f, 22, fps, 14);
+  const qr = pop(f, L('l0') + 12, fps, 14);
   const sweep = lerp(f, [10, 40], [-120, 220], Easing.inOut(Easing.cubic));
   const glow = 0.55 + 0.45 * Math.sin(f / 6);
   return (
@@ -438,7 +444,7 @@ const Lockup: React.FC<{ f: number }> = ({ f }) => {
         <Ltr style={{ fontWeight: 800, fontSize: 64, color: C.text, letterSpacing: -1 }}>App<span style={{ color: C.accent }}>nova</span></Ltr>
       </div>
       <div style={{ position: 'absolute', top: 520, width: '100%' }}>
-        <Headline f={f} at={8} size={84}>سكاني وسجّل <span style={gradText()}>ضرك</span></Headline>
+        <Headline f={f} at={L('l0')} size={84}>سكاني وسجّل <span style={gradText()}>ضرك</span></Headline>
       </div>
       <div style={{ position: 'absolute', top: 720, transform: `translateY(${(1 - qr) * 260}px) scale(${0.7 + 0.3 * qr})`, opacity: qr }}>
         <div style={{ borderRadius: 54, overflow: 'hidden', background: '#fff',
@@ -447,11 +453,11 @@ const Lockup: React.FC<{ f: number }> = ({ f }) => {
         </div>
       </div>
       <div style={{ position: 'absolute', top: 1370, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
-        {(() => { const p = pop(f, 44, fps, 12); return (
+        {(() => { const p = pop(f, L('l1'), fps, 12); return (
           <div style={{ fontFamily: AR, fontWeight: 700, fontSize: 46, color: '#fff', padding: '18px 48px', borderRadius: 999,
             background: `linear-gradient(135deg, ${C.primary}, ${C.deep})`, boxShadow: `0 18px 50px -10px ${C.primary}`, transform: `scale(${p})` }}>
             برنامج الوسطاء · التسجيل بلاش</div>); })()}
-        <Ltr style={{ fontWeight: 700, fontSize: 56, color: C.text, opacity: lerp(f, [56, 70], [0, 1]) }}>appnovadz.com</Ltr>
+        <Ltr style={{ fontWeight: 700, fontSize: 56, color: C.text, opacity: lerp(f, [L('l2'), L('l2') + 10], [0, 1]) }}>appnovadz.com</Ltr>
       </div>
     </AbsoluteFill>
   );
