@@ -5,7 +5,7 @@
  "bpm": 100,
  "framesPerBeat": 18,
  "framesPerBar": 72,
- "durationInFrames": 1630,
+ "durationInFrames": 1584,
  "scenes": {
   "hook": [
    0,
@@ -25,11 +25,11 @@
   ],
   "steps": [
    872,
-   1319
+   1325
   ],
   "lockup": [
-   1319,
-   1630
+   1325,
+   1584
   ]
  }
 }

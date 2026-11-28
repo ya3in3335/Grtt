@@ -21,10 +21,16 @@ LEAD = 0.12           # أول جملة في المشهد بعد القطع
 HOLD = 0.35           # بقاء آخر جملة قبل الانتقال
 END_HOLD = 1.6        # بقاء الختام
 
+# جمل أُعيد توليدها بنطق مصحّح: رقم الجملة ← (الملف، البداية، النهاية)
+#  18 «تَخْلَصْ نْتَا» بلا شدّة · 20 «سْكَانِي» بكاف مفتوحة · 22 اسم الموقع بصوت إنجليزي (Douglas)
+OVERRIDES = {18: ('fix_ar.mp3', 0.0, 3.13), 20: ('fix_ar.mp3', 4.58, 6.30), 22: ('fix_en.mp3', 0.18, 2.10)}
+
 def cut(i, a, b):
+    src = 'full.mp3'
+    if i in OVERRIDES: src, a, b = OVERRIDES[i]
     a = max(0, a - 0.04); b = b + 0.08; d = round(b - a, 3)
     out = V3 / f'clip{i:02d}.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-t', str(d), '-i', str(V3 / 'full.mp3'),
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-t', str(d), '-i', str(V3 / src),
                     '-af', f'asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={d-0.05:.3f}:d=0.05',
                     '-ar', '48000', '-ac', '1', str(out)], check=True)
     return d
