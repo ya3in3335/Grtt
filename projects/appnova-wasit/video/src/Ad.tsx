@@ -26,7 +26,7 @@ const BEAT = spec.framesPerBeat;
 const CUE = cues.at as Record<string, number>;
 const DUR = cues.dur as Record<string, number>;
 const SCENE_OF: Record<string, string> = { h: 'hook', p: 'premise', s: 'slam', d: 'dash', t: 'steps', l: 'lockup' };
-const L = (k: string) => CUE[k] - S[SCENE_OF[k[0]]][0] + (k[0] === 'h' ? 0 : 12); // إطار محلي داخل المشهد
+const L = (k: string) => CUE[k] - S[SCENE_OF[k[0]]][0] + (k[0] === 'h' ? 0 : T); // إطار محلي داخل المشهد
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const lerp = (f: number, i: number[], o: number[], e = ease) =>
@@ -40,7 +40,7 @@ const Ltr: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> 
 /* ─────────── غلاف المشهد: مسح قطري نظيف على الإيقاع ───────────
    المشهد الجديد يُكشف بحافة قطرية تعبر من اليمين إلى اليسار (اتجاه القراءة)،
    والقديم يتراجع قليلاً ويخفت تحته. لا ضبابية ولا تشويش. */
-const T = 12; // مدة الانتقال بالإطارات (ثلثا نبضة)
+const T = 10; // مدة الانتقال بالإطارات
 const wipeEase = Easing.bezier(0.77, 0, 0.18, 1);
 const Scene: React.FC<{ at: [number, number]; first?: boolean; last?: boolean; children: (f: number) => React.ReactNode }> = ({ at, first, last, children }) => {
   const [a, b] = at;
@@ -51,44 +51,19 @@ const Scene: React.FC<{ at: [number, number]; first?: boolean; last?: boolean; c
     </Sequence>
   );
 };
-const SceneInner: React.FC<{ len: number; lead: number; from: number; first?: boolean; last?: boolean; children: (f: number) => React.ReactNode }> = ({ len, lead, from, first, last, children }) => {
+const SceneInner: React.FC<{ len: number; lead: number; from: number; first?: boolean; last?: boolean; children: (f: number) => React.ReactNode }> = ({ len, lead, first, last, children }) => {
   const f = useCurrentFrame() - lead; // 0 = بداية المشهد الفعلية
-  // دخول: قناع قطري يكبر من اليمين
+  // انتقال بسيط ومستقر: المشهد الجديد ينزلق ويظهر، والقديم يتلاشى — بلا أقنعة ولا مزج ولا ضبابية
   const pin = first ? 1 : lerp(f, [-T, 0], [0, 1], wipeEase);
-  const x = pin * 160 - 30; // موضع الحافة بالنسبة المئوية (مع ميلان 30%)
-  const clip = pin >= 1 ? undefined : `polygon(${100 - x}% 0%, 100% 0%, 100% 100%, ${130 - x}% 100%)`;
-  // خروج: تراجع وخفوت تحت المشهد التالي
-  const pout = last ? 0 : lerp(f, [len - T, len + T], [0, 1], wipeEase);
+  const pout = last ? 0 : lerp(f, [len - T, len], [0, 1], wipeEase);
+  const op = pin * (1 - pout);
+  if (op <= 0.001) return null;
   return (
     <AbsoluteFill style={{
-      clipPath: clip, WebkitClipPath: clip,
-      transform: `translateX(${-pout * 90}px) scale(${(1 - pout * 0.05) * (first ? 1 : lerp(f, [-T, 0], [1.05, 1], wipeEase))})`,
-      filter: pout > 0.01 ? `brightness(${1 - pout * 0.6})` : undefined,
+      opacity: op,
+      transform: `translateY(${(1 - pin) * 60 - pout * 60}px) scale(${1 + (1 - pin) * 0.03})`,
     }}>
-      <Background offset={from} />
       {children(first ? f : f + T)}
-    </AbsoluteFill>
-  );
-};
-
-/* حافة ضوئية تعبر مع كل مسح */
-const WipeEdges: React.FC = () => {
-  const f = useCurrentFrame();
-  const cuts = [S.premise[0], S.slam[0], S.dash[0], S.steps[0], S.lockup[0]];
-  return (
-    <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
-      {cuts.map((c) => {
-        if (f < c - T || f > c + 2) return null;
-        const p = lerp(f, [c - T, c], [0, 1], wipeEase);
-        const x = p * 160 - 30;
-        const left = (100 - x) / 100 * 1080; // أعلى الحافة
-        return (
-          <div key={c} style={{ position: 'absolute', top: -200, left: left - 40 - 34, width: 80, height: 2320,
-            transform: 'skewX(9.58deg)', transformOrigin: '50% 0%',
-            background: `linear-gradient(90deg, transparent, rgba(111,210,255,.0) 20%, ${C.accent} 50%, rgba(255,255,255,.9) 52%, rgba(30,144,255,.0) 80%, transparent)`,
-            opacity: f > c ? lerp(f, [c, c + 2], [1, 0]) : 1, boxShadow: `0 0 80px 20px rgba(30,144,255,.45)`, mixBlendMode: 'screen' }} />
-        );
-      })}
     </AbsoluteFill>
   );
 };
@@ -310,7 +285,7 @@ const Slam: React.FC<{ f: number }> = ({ f }) => {
             padding: '18px 44px', borderRadius: 999, transform: `scale(${p})`, boxShadow: '0 18px 50px -12px rgba(255,180,80,.7)' }}>
             من قيمة المشروع كامل 💰</div>); })()}
       </div>
-      <AbsoluteFill style={{ background: C.primary, opacity: flash * 0.8, mixBlendMode: 'screen' }} />
+      <AbsoluteFill style={{ background: 'rgba(111,210,255,1)', opacity: flash * 0.35 }} />
     </AbsoluteFill>
   );
 };
@@ -439,7 +414,7 @@ const Lockup: React.FC<{ f: number }> = ({ f }) => {
         transform: `scale(${0.5 + 0.5 * mark})`, opacity: mark }}>
         <div style={{ position: 'relative', overflow: 'hidden', padding: 10 }}>
           <Img src={staticFile('logo-mark.webp')} style={{ height: 150 }} />
-          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(105deg, transparent ${sweep - 30}%, rgba(255,255,255,.75) ${sweep}%, transparent ${sweep + 30}%)`, mixBlendMode: 'overlay' }} />
+          <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(105deg, transparent ${sweep - 30}%, rgba(255,255,255,.35) ${sweep}%, transparent ${sweep + 30}%)` }} />
         </div>
         <Ltr style={{ fontWeight: 800, fontSize: 64, color: C.text, letterSpacing: -1 }}>App<span style={{ color: C.accent }}>nova</span></Ltr>
       </div>
@@ -492,7 +467,6 @@ export const Ad: React.FC = () => {
       <Scene at={S.dash}>{(f) => <Dash f={f} />}</Scene>
       <Scene at={S.steps}>{(f) => <Steps f={f} />}</Scene>
       <Scene at={S.lockup} last>{(f) => <Lockup f={f} />}</Scene>
-      <WipeEdges />
       <Hud />
       <Finish />
     </AbsoluteFill>
