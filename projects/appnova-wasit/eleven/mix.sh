@@ -15,7 +15,7 @@ for i in 0 1 2 3 4 5; do
 done
 ffmpeg -v error -y -i "$V" "${in[@]}" -i music.wav -filter_complex "
 ${dl}${mx}amix=inputs=6:normalize=0,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,equalizer=f=3000:t=q:w=1.2:g=2,asplit[v][sc];
-[7:a]volume=-11dB,aresample=48000[mu];
+[7:a]volume=-16dB,aresample=48000[mu];
 [mu][sc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[duck];
-[v][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000[a]" \
+[v][duck]amix=inputs=2:normalize=0,loudnorm=I=-13.6:TP=-1.5:LRA=9,aresample=48000[a]" \
   -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest "$OUT"
