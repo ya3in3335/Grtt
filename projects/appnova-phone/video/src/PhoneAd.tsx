@@ -282,9 +282,12 @@ const Phone: React.FC = () => {
       <div style={{ position: 'absolute', inset: 18, borderRadius: 70, overflow: 'hidden', background: '#fff' }}>
         {screens.map(([a, b, render], i) => {
           if (f < a - 1 || f > b + 12) return null;
-          const p = i === 0 ? 1 : lerp(f, [a, a + 12], [0, 1]);
+          // تنقّل كتطبيق حقيقي: الشاشة الجديدة تنزلق من اليسار وتغطّي القديمة (معتمة)، والقديمة تتراجع قليلاً
+          const pin = i === 0 ? 1 : lerp(f, [a, a + 12], [0, 1], Easing.bezier(0.65, 0, 0.35, 1));
+          const pout = lerp(f, [b, b + 12], [0, 1], Easing.bezier(0.65, 0, 0.35, 1));
           return (
-            <AbsoluteFill key={i} style={{ opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>{render(f)}</AbsoluteFill>
+            <AbsoluteFill key={i} style={{ transform: `translateX(${-(1 - pin) * 100 + pout * 30}%)`, zIndex: i,
+              boxShadow: pin < 1 ? '0 0 40px rgba(10,31,68,.25)' : undefined }}>{render(f)}</AbsoluteFill>
           );
         })}
         <div style={{ position: 'absolute', top: 18, left: '50%', marginLeft: -70, width: 140, height: 38, borderRadius: 20, background: '#0A1222' }} />
