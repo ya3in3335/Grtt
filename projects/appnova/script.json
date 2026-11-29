@@ -9,13 +9,12 @@
     "mood": "energetic",
     "bpm": 120,
     "drop": 4.0,
-    "outro": 30.5,
+    "outro": 26.0,
     "transitions": [
       8.0,
       13.0,
       17.5,
-      22.0,
-      26.0
+      22.0
     ],
     "volume_db": -11,
     "duck": 0.6
@@ -69,20 +68,12 @@
     },
     {
       "start": 26.4,
-      "end": 30.35,
-      "text": "ثْمَانْيَة وْأَرْبْعِينْ مَشْرُوعْ، وْسِتّْ سْنِينْ خِبْرَة!",
-      "pitch": "+4Hz",
-      "audio": "voice/seg06.mp3",
-      "elevenlabs_text": "[excited] تمانية وربعين مشروع، وستّ سنين خبرة!"
-    },
-    {
-      "start": 30.9,
-      "end": 36.4,
+      "end": 31.9,
       "text": "فِكْرْتَكْ تَسْتَاهَلْ الأَحْسَنْ! اُطْلُبْ مَشْرُوعَكْ ضُرْكْ، مْعَ Appnova!",
       "rate": "+0%",
       "pitch": "+5Hz",
       "volume": "+10%",
-      "audio": "voice/seg07.mp3",
+      "audio": "voice/seg06.mp3",
       "elevenlabs_text": "[warmly] فكرتك تستاهل الأحسن! [excited] اطلب مشروعك ضرك، مع Appnova!"
     }
   ],
