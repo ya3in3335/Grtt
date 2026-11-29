@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Appnova Promo</title>
+<style>
+@font-face{font-family:Cairo;font-weight:600;src:url({{F:cairo-arabic-600-normal.woff2}}) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+061F,U+060C}
+@font-face{font-family:Cairo;font-weight:700;src:url({{F:cairo-arabic-700-normal.woff2}}) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+061F,U+060C}
+@font-face{font-family:Cairo;font-weight:800;src:url({{F:cairo-arabic-800-normal.woff2}}) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+061F,U+060C}
+@font-face{font-family:Cairo;font-weight:900;src:url({{F:cairo-arabic-900-normal.woff2}}) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+061F,U+060C}
+@font-face{font-family:Cairo;font-weight:600;src:url({{F:cairo-latin-600-normal.woff2}}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;src:url({{F:cairo-latin-700-normal.woff2}}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:800;src:url({{F:cairo-latin-800-normal.woff2}}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:900;src:url({{F:cairo-latin-900-normal.woff2}}) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Grotesk;font-weight:500;src:url({{F:space-grotesk-latin-500-normal.woff2}}) format('woff2')}
+@font-face{font-family:Grotesk;font-weight:700;src:url({{F:space-grotesk-latin-700-normal.woff2}}) format('woff2')}
+:root{--primary:#1E90FF;--accent:#6FD2FF;--deep:#0B4BA8;--bg:#04060C;--silver:#DDE7F4;--text:#E9EFF8;--muted:#8C9BB1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(90% 60% at 50% 40%,#08101f 0%,#04060C 60%,#020308 100%);font-family:Cairo,sans-serif;color:var(--text);transform-origin:0 0}
+canvas{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+.lat{font-family:Grotesk,sans-serif;direction:ltr;unicode-bidi:isolate}
+.h1{font-weight:900;font-size:150px;line-height:1.15;color:#fff;letter-spacing:-1px}
+.h2{font-weight:800;font-size:96px;line-height:1.2;color:#fff}
+.blue{color:var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:14px 34px;border-radius:999px;border:1.5px solid rgba(111,210,255,.3);background:rgba(30,144,255,.08);color:var(--accent);font-weight:700;font-size:38px}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1.5px solid rgba(221,231,244,.16);box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.2) inset;backdrop-filter:blur(18px)}
+.sub{font-weight:700;font-size:50px;color:var(--muted)}
+/* phone */
+.phone{width:560px;height:1140px;border-radius:80px;padding:22px;background:linear-gradient(160deg,#1a2233,#0a0f1a);border:2px solid rgba(221,231,244,.18);box-shadow:0 80px 160px -40px rgba(0,0,0,.9),0 0 0 10px rgba(255,255,255,.03)}
+.screen{width:100%;height:100%;border-radius:60px;overflow:hidden;background:#070c17;position:relative}
+.notch{position:absolute;top:22px;left:50%;width:150px;height:38px;margin-left:-75px;border-radius:20px;background:#000;z-index:3}
+.card{position:absolute;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1.5px solid rgba(221,231,244,.12)}
+.bar{position:absolute;border-radius:10px;background:rgba(221,231,244,.16)}
+.check{display:flex;align-items:center;gap:30px;font-weight:800;font-size:60px;color:#fff}
+.tick{width:92px;height:92px;border-radius:50%;border:3px solid rgba(111,210,255,.35);display:flex;align-items:center;justify-content:center;flex:none}
+.tick svg{width:54px;height:54px}
+.stat{display:flex;align-items:baseline;justify-content:center;gap:34px}
+.num{font-family:Grotesk;font-weight:700;font-size:230px;line-height:1;color:#fff;direction:ltr;min-width:430px;text-align:left}
+.num b{color:var(--primary);font-weight:700}
+.lab{font-weight:800;font-size:66px;color:var(--silver);width:420px;text-align:right}
+.btn{display:inline-flex;align-items:center;gap:26px;padding:38px 80px;border-radius:999px;background:linear-gradient(135deg,var(--deep) 0%,var(--primary) 55%,#4fb6ff 110%);color:#fff;font-weight:900;font-size:76px;box-shadow:0 40px 90px -20px rgba(30,144,255,.75)}
+.notif{position:absolute;right:70px;width:640px;padding:26px 30px;border-radius:30px;display:flex;align-items:center;gap:24px;font-weight:800;font-size:40px;color:#fff}
+.notif .ic{width:74px;height:74px;border-radius:22px;background:linear-gradient(140deg,#2AABEE,#1E90FF);display:flex;align-items:center;justify-content:center;flex:none}
+.notif small{display:block;font-weight:600;font-size:30px;color:var(--muted)}
+#prog{position:absolute;right:0;bottom:0;height:8px;background:linear-gradient(270deg,var(--deep),var(--primary),var(--accent))}
+#flash{position:absolute;inset:0;background:#cfe9ff;opacity:0;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+
+  <!-- S1 hook -->
+  <div class="sc" id="s1">
+    <div class="abs center" style="top:600px"><div class="chip" id="s1chip"><i></i>استوديو تطوير رقمي · الجزائر</div></div>
+    <div class="abs center h1" id="s1a" style="top:760px">عندك فكرة؟</div>
+    <div class="abs center h2" id="s1b" style="top:980px">نردّوها <span class="blue">حقيقة</span></div>
+  </div>
+
+  <!-- S2 logo -->
+  <div class="sc" id="s2">
+    <canvas id="parts" width="1080" height="1920"></canvas>
+    <img id="s2mark" class="abs" src="{{I:logo-mark.webp}}" style="left:195px;top:560px;width:690px;opacity:0">
+    <img id="s2word" class="abs" src="{{I:logo-word.webp}}" style="left:200px;top:1190px;width:680px;opacity:0">
+    <div class="abs center sub" id="s2tag" style="top:1400px;opacity:0">نبنيو منتجات رقمية <span class="blue">تسبق زمنها</span></div>
+  </div>
+
+  <!-- S3 Android -->
+  <div class="sc" id="s3">
+    <div class="abs center" style="top:150px"><div class="chip" id="s3chip"><span class="lat">01</span>· أندرويد</div></div>
+    <div class="abs center h2" id="s3t" style="top:260px">تطبيقات <span class="blue">أندرويد</span></div>
+    <div class="abs center sub" id="s3s" style="top:400px">خفيفة · سريعة · <span class="lat">Google Play</span></div>
+    <div class="abs" id="s3p" style="left:260px;top:580px;perspective:2000px">
+      <div class="phone" id="s3phone"><div class="screen" id="s3screen">
+        <div class="notch"></div>
+        <div class="abs" style="top:90px;right:40px;left:40px;height:70px;display:flex;align-items:center;justify-content:space-between">
+          <img src="{{I:logo-mark.webp}}" style="height:58px">
+          <div style="width:58px;height:58px;border-radius:18px;background:rgba(30,144,255,.18)"></div>
+        </div>
+        <div class="card" style="top:190px;right:36px;left:36px;height:84px;border-radius:42px"><div class="bar" style="top:32px;right:40px;width:200px;height:20px"></div></div>
+        <div class="card ap" style="top:300px;right:36px;left:36px;height:250px;background:linear-gradient(135deg,#0B4BA8,#1E90FF 60%,#6FD2FF);border:0"><div class="bar" style="top:60px;right:40px;width:240px;height:30px;background:rgba(255,255,255,.75)"></div><div class="bar" style="top:110px;right:40px;width:170px;height:22px;background:rgba(255,255,255,.45)"></div><div style="position:absolute;bottom:40px;right:40px;width:150px;height:56px;border-radius:28px;background:#fff"></div></div>
+        <div class="card ap" style="top:580px;right:36px;width:220px;height:250px"><div style="position:absolute;inset:20px 20px 90px;border-radius:18px;background:rgba(30,144,255,.25)"></div><div class="bar" style="bottom:50px;right:20px;width:140px;height:18px"></div><div class="bar" style="bottom:20px;right:20px;width:80px;height:16px;background:rgba(111,210,255,.5)"></div></div>
+        <div class="card ap" style="top:580px;left:36px;width:220px;height:250px"><div style="position:absolute;inset:20px 20px 90px;border-radius:18px;background:rgba(111,210,255,.2)"></div><div class="bar" style="bottom:50px;right:20px;width:120px;height:18px"></div><div class="bar" style="bottom:20px;right:20px;width:90px;height:16px;background:rgba(111,210,255,.5)"></div></div>
+        <div class="card ap" style="top:850px;right:36px;width:220px;height:130px"><div class="bar" style="top:30px;right:20px;width:140px;height:18px"></div><div class="bar" style="top:66px;right:20px;width:90px;height:16px"></div></div>
+        <div class="card ap" style="top:850px;left:36px;width:220px;height:130px"><div class="bar" style="top:30px;right:20px;width:120px;height:18px"></div><div class="bar" style="top:66px;right:20px;width:70px;height:16px"></div></div>
+        <div class="abs" style="bottom:0;left:0;right:0;height:96px;background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-around;align-items:center">
+          <i style="width:40px;height:40px;border-radius:12px;background:var(--primary)"></i><i style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18)"></i><i style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18)"></i><i style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18)"></i>
+        </div>
+        <div id="tap" class="abs" style="width:110px;height:110px;border-radius:50%;border:4px solid #fff;opacity:0"></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- S4 Web -->
+  <div class="sc" id="s4">
+    <div class="abs glass" id="s4win" style="left:70px;top:330px;width:940px;height:960px;border-radius:44px;overflow:hidden">
+      <div style="height:90px;display:flex;align-items:center;gap:16px;padding:0 34px;border-bottom:1px solid rgba(255,255,255,.08);direction:ltr">
+        <i style="width:22px;height:22px;border-radius:50%;background:#ff5f57"></i><i style="width:22px;height:22px;border-radius:50%;background:#febc2e"></i><i style="width:22px;height:22px;border-radius:50%;background:#28c840"></i>
+        <div class="lat" style="margin-left:30px;flex:1;height:54px;border-radius:27px;background:rgba(255,255,255,.07);display:flex;align-items:center;padding:0 28px;font-size:30px;color:var(--silver)"><span style="color:#28c840;margin-right:14px">●</span><span id="s4url"></span></div>
+      </div>
+      <canvas id="wave" width="940" height="870" style="top:90px;inset:90px 0 0 0"></canvas>
+      <div class="abs" style="top:170px;right:60px;left:60px">
+        <div class="bar" id="w1" style="position:relative;width:520px;height:52px;background:rgba(255,255,255,.85);margin-bottom:26px;margin-left:auto"></div>
+        <div class="bar" id="w2" style="position:relative;width:380px;height:52px;background:var(--primary);margin-bottom:40px;margin-left:auto"></div>
+        <div class="bar" id="w3" style="position:relative;width:600px;height:22px;margin-bottom:18px;margin-left:auto"></div>
+        <div class="bar" id="w4" style="position:relative;width:460px;height:22px;margin-bottom:50px;margin-left:auto"></div>
+        <div id="w5" style="width:260px;height:80px;border-radius:40px;background:linear-gradient(135deg,var(--deep),var(--primary));margin-left:auto"></div>
+      </div>
+      <div class="abs" id="cart" style="top:150px;left:60px;width:120px;height:120px;border-radius:34px;background:rgba(30,144,255,.15);border:1.5px solid rgba(111,210,255,.35);display:flex;align-items:center;justify-content:center">
+        <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#6FD2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <div id="badge" class="lat" style="position:absolute;top:-14px;right:-14px;width:52px;height:52px;border-radius:50%;background:var(--primary);font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;color:#fff">1</div>
+      </div>
+    </div>
+    <div class="abs center" style="top:1370px"><div class="chip"><span class="lat">02</span>· ويب</div></div>
+    <div class="abs center h2" id="s4t" style="top:1470px">مواقع ومتاجر <span class="blue">إلكترونية</span></div>
+    <div class="abs center sub" id="s4s" style="top:1610px">تصميم <span class="lat">3D</span> · سرعة · متوافقة مع الهاتف</div>
+  </div>
+
+  <!-- S5 ERP + bots -->
+  <div class="sc" id="s5">
+    <div class="abs center" style="top:150px"><div class="chip"><span class="lat">03</span>· تسيير وأتمتة</div></div>
+    <div class="abs center h2" id="s5t" style="top:260px">أنظمة <span class="lat blue">ERP</span> وبوتات</div>
+    <div class="abs center sub" id="s5s" style="top:400px">المخزون · الفواتير · التقارير</div>
+    <div class="abs glass" id="s5dash" style="left:90px;top:560px;width:900px;height:720px;border-radius:44px;padding:50px">
+      <div style="display:flex;gap:26px;margin-bottom:40px">
+        <div class="card" style="position:relative;flex:1;height:150px"><div class="bar" style="top:34px;right:30px;width:110px;height:18px"></div><div class="bar" style="top:76px;right:30px;width:160px;height:38px;background:rgba(111,210,255,.55)"></div></div>
+        <div class="card" style="position:relative;flex:1;height:150px"><div class="bar" style="top:34px;right:30px;width:90px;height:18px"></div><div class="bar" style="top:76px;right:30px;width:130px;height:38px;background:rgba(255,255,255,.7)"></div></div>
+        <div class="card" style="position:relative;flex:1;height:150px"><div class="bar" style="top:34px;right:30px;width:120px;height:18px"></div><div class="bar" style="top:76px;right:30px;width:150px;height:38px;background:rgba(30,144,255,.8)"></div></div>
+      </div>
+      <svg id="chart" width="800" height="420" viewBox="0 0 800 420" style="direction:ltr">
+        <g id="bars"></g>
+        <path id="line" d="" fill="none" stroke="#6FD2FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="notif glass" id="n1" style="top:1350px"><div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M21.5 4.5 2.8 11.7c-1 .4-1 1.6 0 1.9l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-1-.8-1.8-1.7-1.4zM9.6 14.3l8.6-7.6-6.9 8.6-.3 3.3-1.4-4.3z"/></svg></div><div>طلبية جديدة وصلت<small>البوت سجّلها وحده</small></div></div>
+    <div class="notif glass" id="n2" style="top:1530px"><div class="ic" style="background:linear-gradient(140deg,#0B4BA8,#6FD2FF)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div>المخزون تحدّث<small>تتابعو من تيليفونك</small></div></div>
+  </div>
+
+  <!-- S6 Security -->
+  <div class="sc" id="s6">
+    <div class="abs center" style="top:150px"><div class="chip"><span class="lat">04</span>· الأمن السيبراني</div></div>
+    <div class="abs center h2" id="s6t" style="top:260px">أمان من <span class="blue">أول نهار</span></div>
+    <svg id="shield" class="abs" style="left:340px;top:470px" width="400" height="470" viewBox="0 0 400 470">
+      <path id="shp" d="M200 20 L360 80 V220 C360 330 290 410 200 450 C110 410 40 330 40 220 V80 Z" fill="rgba(30,144,255,.07)" stroke="#1E90FF" stroke-width="10" stroke-linejoin="round"/>
+      <g id="lock" transform="translate(200 250)">
+        <rect x="-62" y="-20" width="124" height="100" rx="20" fill="#6FD2FF"/>
+        <path d="M-38 -20 V-52 A38 38 0 0 1 38 -52 V-20" fill="none" stroke="#6FD2FF" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="0" cy="26" r="13" fill="#04060C"/>
+      </g>
+    </svg>
+    <div class="abs" style="top:1040px;right:180px;display:flex;flex-direction:column;gap:56px">
+      <div class="check" id="c1"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6FD2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="tp" d="M20 6 9 17l-5-5"/></svg></div>تشفير البيانات</div>
+      <div class="check" id="c2"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6FD2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="tp" d="M20 6 9 17l-5-5"/></svg></div>تدقيق أمني قبل التسليم</div>
+      <div class="check" id="c3"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#6FD2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="tp" d="M20 6 9 17l-5-5"/></svg></div>نسخ احتياطي آلي</div>
+    </div>
+  </div>
+
+  <!-- S7 stats -->
+  <div class="sc" id="s7">
+    <div class="abs center h2" id="s7t" style="top:330px">أرقام <span class="blue">تهدر</span></div>
+    <div class="abs" style="top:600px;left:0;right:0;display:flex;flex-direction:column;gap:110px">
+      <div class="stat" id="st1"><div class="lab">مشروع منجز</div><div class="num"><span id="v1">0</span><b>+</b></div></div>
+      <div class="stat" id="st2"><div class="lab">عميل راضي</div><div class="num"><span id="v2">0</span><b>+</b></div></div>
+      <div class="stat" id="st3"><div class="lab">سنوات خبرة</div><div class="num"><span id="v3">0</span></div></div>
+    </div>
+  </div>
+
+  <!-- S8 CTA -->
+  <div class="sc" id="s8">
+    <img id="s8logo" class="abs" src="{{I:logo-full.webp}}" style="left:240px;top:300px;width:600px">
+    <div class="abs center h2" id="s8t" style="top:960px">فكرتك تستاهل <span class="blue">الأحسن</span></div>
+    <div class="abs center" id="s8b" style="top:1150px"><div class="btn">اطلب مشروعك
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></div></div>
+    <div class="abs center lat" id="s8u" style="top:1400px;font-weight:700;font-size:68px;color:#fff;letter-spacing:1px">appnovadz.com</div>
+    <div class="abs center lat" id="s8r" style="top:1530px;font-weight:500;font-size:38px;color:var(--muted);letter-spacing:4px">ANDROID · WEB · ERP · SECURITY</div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="prog"></div>
+</div>
+
+<script>
+const DUR = 37;
+const W = 1080, H = 1920;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+// scene windows [start, end]
+const SC = { s1: [0, 4.0], s2: [4.0, 8.0], s3: [8.0, 13.0], s4: [13.0, 17.5], s5: [17.5, 22.0], s6: [22.0, 26.0], s7: [26.0, 30.5], s8: [30.5, DUR + 1] };
+const CUTS = [4.0, 8.0, 13.0, 17.5, 22.0, 26.0, 30.5];
+
+// entrance: from right (RTL), lands with a short confident move
+function enter(el, t, at, opt = {}) {
+  const d = opt.dur || .55, dx = opt.dx ?? 90, dy = opt.dy ?? 0, s0 = opt.s0 ?? 1;
+  const p = eOutExpo(prog(t, at, at + d));
+  el.style.opacity = clamp(prog(t, at, at + d * .6));
+  el.style.transform = `translate(${(1 - p) * dx}px,${(1 - p) * dy}px) scale(${lerp(s0, 1, p)})`;
+  el.style.filter = p < 1 ? `blur(${(1 - p) * 14}px)` : 'none';
+  return p;
+}
+function sceneEnv(id, t) {
+  const [a, b] = SC[id];
+  const el = $(id);
+  if (t < a - .01 || t > b + .01) { el.style.opacity = 0; el.style.display = 'none'; return null; }
+  el.style.display = 'block';
+  const out = prog(t, b - .3, b);
+  el.style.opacity = 1 - out;
+  el.style.transform = `scale(${1 + out * .08})`;
+  el.style.filter = out > 0 ? `blur(${out * 16}px)` : 'none';
+  return t - a;
+}
+
+// ---------- background ----------
+const bg = $('bg').getContext('2d');
+const stars = (() => { const r = rng(7); return Array.from({ length: 220 }, () => ({ x: r() * W, y: r() * H, z: .3 + r() * .7, ph: r() * 6.28 })); })();
+function drawBg(t) {
+  bg.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    const y = (s.y - t * 18 * s.z + H * 10) % H;
+    const a = .25 + .5 * s.z * (.6 + .4 * Math.sin(t * 2 + s.ph));
+    bg.fillStyle = `rgba(200,225,255,${a})`;
+    bg.beginPath(); bg.arc(s.x, y, 1.3 * s.z + .4, 0, 6.28); bg.fill();
+  }
+  // orbital rings
+  bg.save(); bg.translate(W / 2, 900);
+  for (let i = 0; i < 3; i++) {
+    bg.save(); bg.rotate(t * (.05 + i * .03) * (i % 2 ? -1 : 1) + i);
+    bg.strokeStyle = `rgba(30,144,255,${.10 - i * .025})`; bg.lineWidth = 2;
+    bg.beginPath(); bg.ellipse(0, 0, 560 + i * 150, 190 + i * 60, 0, 0, 6.28); bg.stroke();
+    const a = t * (.4 + i * .15) + i * 2;
+    bg.fillStyle = 'rgba(111,210,255,.8)';
+    bg.beginPath(); bg.arc(Math.cos(a) * (560 + i * 150), Math.sin(a) * (190 + i * 60), 5, 0, 6.28); bg.fill();
+    bg.restore();
+  }
+  bg.restore();
+  // perspective wave grid at bottom
+  const horizon = 1500;
+  bg.lineWidth = 1.5;
+  for (let r = 0; r < 18; r++) {
+    const z = ((r + (t * 1.2) % 1) / 18);
+    const y = horizon + Math.pow(z, 2.2) * 520;
+    bg.strokeStyle = `rgba(30,144,255,${.05 + z * .2})`;
+    bg.beginPath();
+    for (let x = 0; x <= W; x += 30) {
+      const yy = y + Math.sin(x * .008 + t * 1.6 + r * .5) * 14 * z;
+      x ? bg.lineTo(x, yy) : bg.moveTo(x, yy);
+    }
+    bg.stroke();
+  }
+  for (let c = -12; c <= 12; c++) {
+    bg.strokeStyle = 'rgba(30,144,255,.08)';
+    bg.beginPath(); bg.moveTo(W / 2 + c * 40, horizon); bg.lineTo(W / 2 + c * 260, H); bg.stroke();
+  }
+  // fade to top
+  const g = bg.createLinearGradient(0, horizon - 40, 0, horizon + 200);
+  g.addColorStop(0, 'rgba(4,6,12,1)'); g.addColorStop(1, 'rgba(4,6,12,0)');
+  bg.fillStyle = g; bg.fillRect(0, horizon - 40, W, 240);
+}
+
+// ---------- particles forming the logo ----------
+let PTS = [];
+function buildParticles() {
+  const img = $('s2mark');
+  const w = 690, h = Math.round(img.naturalHeight * 690 / img.naturalWidth);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h).data;
+  const r = rng(42); const pts = [];
+  for (let y = 0; y < h; y += 7) for (let xx = 0; xx < w; xx += 7) {
+    const i = (y * w + xx) * 4;
+    if (d[i + 3] > 140) pts.push({ tx: 195 + xx, ty: 560 + y, col: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`,
+      sx: W / 2 + (r() - .5) * 2400, sy: 900 + (r() - .5) * 2600, del: r() * .45, sz: 2 + r() * 3 });
+  }
+  PTS = pts;
+}
+const pctx = $('parts').getContext('2d');
+function drawParticles(lt) {
+  pctx.clearRect(0, 0, W, H);
+  if (lt > 1.9) return;
+  const fade = 1 - prog(lt, 1.35, 1.8);
+  for (const p of PTS) {
+    const q = eInOut(prog(lt, p.del, p.del + 1.0));
+    const swirl = (1 - q) * 1.6;
+    const dx = p.sx - p.tx, dy = p.sy - p.ty;
+    const x = p.tx + (dx * Math.cos(swirl) - dy * Math.sin(swirl)) * (1 - q);
+    const y = p.ty + (dx * Math.sin(swirl) + dy * Math.cos(swirl)) * (1 - q);
+    pctx.globalAlpha = fade * (.35 + .65 * q);
+    pctx.fillStyle = p.col;
+    pctx.fillRect(x, y, p.sz, p.sz);
+  }
+  pctx.globalAlpha = 1;
+}
+
+// ---------- web wave ----------
+const wctx = $('wave').getContext('2d');
+function drawWave(lt) {
+  wctx.clearRect(0, 0, 940, 870);
+  for (let r = 0; r < 22; r++) {
+    const z = r / 22;
+    const y = 520 + Math.pow(z, 1.6) * 360;
+    wctx.strokeStyle = `rgba(30,144,255,${.08 + z * .35})`; wctx.lineWidth = 1.5 + z * 1.5;
+    wctx.beginPath();
+    for (let x = 0; x <= 940; x += 20) {
+      const yy = y + Math.sin(x * .012 + lt * 2.2 + r * .45) * (10 + z * 24);
+      x ? wctx.lineTo(x, yy) : wctx.moveTo(x, yy);
+    }
+    wctx.stroke();
+  }
+}
+
+// ---------- chart ----------
+const BARS = [.42, .55, .48, .66, .58, .74, .69, .86, .80, .95];
+(function initBars() {
+  const g = $('bars'); let s = '';
+  BARS.forEach((v, i) => s += `<rect id="b${i}" x="${20 + i * 78}" y="400" width="48" height="0" rx="10" fill="${i % 2 ? 'rgba(30,144,255,.85)' : 'rgba(111,210,255,.35)'}"/>`);
+  g.innerHTML = s;
+})();
+const LINEPTS = BARS.map((v, i) => [44 + i * 78, 400 - v * 360 - 20]);
+
+// ---------- master render ----------
+function render(t) {
+  drawBg(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+  // cut flashes
+  let fl = 0; for (const c of CUTS) { const d = t - c; if (d > -.05 && d < .25) fl = Math.max(fl, (1 - Math.abs(d - .02) / .23) * .22); }
+  $('flash').style.opacity = clamp(fl);
+
+  let lt;
+  // S1
+  if ((lt = sceneEnv('s1', t)) !== null) {
+    enter($('s1chip'), lt, .1, { dx: 0, dy: 30 });
+    enter($('s1a'), lt, .3, { dx: 140, s0: 1.08 });
+    enter($('s1b'), lt, 1.55, { dx: 140 });
+    $('s1a').style.transform += ` scale(${1 + lt * .012})`;
+  }
+  // S2
+  if ((lt = sceneEnv('s2', t)) !== null) {
+    drawParticles(lt);
+    const m = prog(lt, 1.25, 1.7);
+    const push = 1 + lt * .012;
+    $('s2mark').style.opacity = m;
+    $('s2mark').style.transform = `scale(${push})`;
+    enter($('s2word'), lt, 1.55, { dx: 0, dy: 50 });
+    enter($('s2tag'), lt, 2.1, { dx: 80 });
+  }
+  // S3
+  if ((lt = sceneEnv('s3', t)) !== null) {
+    enter($('s3chip'), lt, .05, { dx: 0, dy: 30 });
+    enter($('s3t'), lt, .15, { dx: 140 });
+    enter($('s3s'), lt, .45, { dx: 140 });
+    const p = eOutExpo(prog(lt, .1, 1.1));
+    $('s3phone').style.transform = `translateY(${(1 - p) * 900}px) rotateY(${lerp(-28, -8, p) + lt * 1.4}deg) rotateX(${lerp(14, 4, p)}deg) scale(${.94 + lt * .012})`;
+    document.querySelectorAll('#s3screen .ap').forEach((el, i) => {
+      const q = eOutExpo(prog(lt, .7 + i * .13, 1.2 + i * .13));
+      el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * 60}px)`;
+    });
+    // tap on hero card
+    const tp = prog(lt, 2.6, 3.3), tap = $('tap');
+    tap.style.left = '330px'; tap.style.top = '400px';
+    tap.style.opacity = tp > 0 && tp < 1 ? (1 - tp) : 0;
+    tap.style.transform = `scale(${.4 + tp * 1.2})`;
+  }
+  // S4
+  if ((lt = sceneEnv('s4', t)) !== null) {
+    const p = eOutExpo(prog(lt, 0, 1));
+    $('s4win').style.opacity = clamp(lt / .4);
+    $('s4win').style.transform = `perspective(2200px) translateX(${(1 - p) * 300}px) rotateY(${lerp(18, 6, p) - lt * .8}deg) scale(${.92 + lt * .015})`;
+    const url = 'appnovadz.com'; // typed in the address bar
+    $('s4url').textContent = url.slice(0, Math.floor(clamp(prog(lt, .4, 1.3)) * url.length));
+    drawWave(lt);
+    ['w1', 'w2', 'w3', 'w4', 'w5'].forEach((id, i) => {
+      const q = eOutExpo(prog(lt, 1.3 + i * .12, 1.8 + i * .12));
+      const el = $(id); el.style.opacity = q; el.style.transform = `translateX(${(1 - q) * 80}px)`;
+    });
+    const cartIn = eOutExpo(prog(lt, 1.6, 2.1));
+    $('cart').style.opacity = cartIn; $('cart').style.transform = `scale(${lerp(.6, 1, cartIn)})`;
+    const n = 1 + Math.floor(clamp(prog(lt, 2.2, 3.8)) * 3);
+    $('badge').textContent = n;
+    const pop = (lt * 1.875) % 1; $('badge').style.transform = lt > 2.2 && lt < 4 ? `scale(${1 + .25 * Math.max(0, 1 - pop * 3)})` : 'none';
+    enter($('s4t'), lt, .35, { dx: 140 });
+    enter($('s4s'), lt, .65, { dx: 140 });
+  }
+  // S5
+  if ((lt = sceneEnv('s5', t)) !== null) {
+    enter($('s5t'), lt, .1, { dx: 140 });
+    enter($('s5s'), lt, .4, { dx: 140 });
+    const p = eOutExpo(prog(lt, .1, 1));
+    $('s5dash').style.opacity = clamp(lt / .4);
+    $('s5dash').style.transform = `translateY(${(1 - p) * 200}px) scale(${.95 + lt * .012})`;
+    BARS.forEach((v, i) => {
+      const q = eOutExpo(prog(lt, .6 + i * .07, 1.3 + i * .07));
+      const h = v * 360 * q, el = $('b' + i);
+      el.setAttribute('y', 400 - h); el.setAttribute('height', h);
+    });
+    const lp = eInOut(prog(lt, 1.2, 2.4));
+    const n = LINEPTS.length - 1, upto = lp * n;
+    let d = '';
+    for (let i = 0; i <= Math.floor(upto); i++) d += (i ? 'L' : 'M') + LINEPTS[i][0] + ' ' + LINEPTS[i][1];
+    const k = Math.floor(upto);
+    if (k < n && lp > 0) { const f = upto - k; d += 'L' + lerp(LINEPTS[k][0], LINEPTS[k + 1][0], f) + ' ' + lerp(LINEPTS[k][1], LINEPTS[k + 1][1], f); }
+    $('line').setAttribute('d', lp > 0 ? d : '');
+    enter($('n1'), lt, 1.9, { dx: -0 + 200 });
+    enter($('n2'), lt, 2.6, { dx: 200 });
+  }
+  // S6
+  if ((lt = sceneEnv('s6', t)) !== null) {
+    enter($('s6t'), lt, .1, { dx: 140 });
+    const shp = $('shp'), L = 1300;
+    shp.style.strokeDasharray = L; shp.style.strokeDashoffset = L * (1 - eInOut(prog(lt, .1, 1.1)));
+    shp.style.fillOpacity = prog(lt, .8, 1.3);
+    const lk = eOutExpo(prog(lt, .9, 1.4));
+    $('lock').setAttribute('transform', `translate(200 ${250 + (1 - lk) * 40}) scale(${lerp(.6, 1, lk)})`);
+    $('lock').style.opacity = lk;
+    $('shield').style.transform = `scale(${1 + lt * .02})`;
+    ['c1', 'c2', 'c3'].forEach((id, i) => {
+      const at = 1.3 + i * .5;
+      enter($(id), lt, at, { dx: 120 });
+      const tp = $(id).querySelector('.tp');
+      tp.style.strokeDasharray = 30; tp.style.strokeDashoffset = 30 * (1 - eOut(prog(lt, at + .25, at + .55)));
+      $(id).querySelector('.tick').style.background = `rgba(30,144,255,${.22 * prog(lt, at + .25, at + .55)})`;
+    });
+  }
+  // S7
+  if ((lt = sceneEnv('s7', t)) !== null) {
+    enter($('s7t'), lt, .1, { dx: 140 });
+    [['st1', 'v1', 48, .4], ['st2', 'v2', 32, .8], ['st3', 'v3', 6, 1.2]].forEach(([s, v, n, at]) => {
+      enter($(s), lt, at, { dx: 160 });
+      $(v).textContent = Math.round(n * eOut(prog(lt, at, at + 1.3)));
+    });
+  }
+  // S8
+  if ((lt = sceneEnv('s8', t)) !== null) {
+    const p = eOutExpo(prog(lt, 0, 1.1));
+    $('s8logo').style.opacity = clamp(lt / .5);
+    $('s8logo').style.transform = `translateY(${(1 - p) * 80}px) scale(${lerp(.82, 1, p) + lt * .008})`;
+    enter($('s8t'), lt, .6, { dx: 140 });
+    const b = enter($('s8b'), lt, 1.1, { dx: 0, dy: 60, s0: .9 });
+    const breathe = lt > 2 ? 1 + .025 * Math.sin((lt - 2) * 3.2) : 1;
+    if (b >= 1) $('s8b').style.transform = `scale(${breathe})`;
+    enter($('s8u'), lt, 1.6, { dx: 0, dy: 40 });
+    enter($('s8r'), lt, 2.0, { dx: 0, dy: 30 });
+  }
+}
+
+window.seek = t => render(clamp(t, 0, DUR));
+window.DURATION = DUR;
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.transform = `scale(${s})`; }
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  buildParticles();
+  render(0);
+})();
+if (!location.search.includes('render')) {
+  fit(); addEventListener('resize', fit);
+  window.ready.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); });
+}
+</script>
+</body>
+</html>
