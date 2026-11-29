@@ -45,6 +45,7 @@ class Segment:
     pitch: str
     volume: str
     wav: Path | None = None
+    audio: Path | None = None  # ملف صوتي جاهز (مثلاً من ElevenLabs) بدل التوليد
     duration: float = 0.0
 
 
@@ -75,7 +76,7 @@ async def synth_segment(seg: Segment, work: Path, idx: int, settings: tts.Settin
     """يولّد المقطع ويكيّف سرعته ليتسع في المدة المتاحة."""
     slot = seg.end - seg.start
     rate = seg.rate
-    while True:
+    while seg.audio is None:
         mp3 = work / f"seg{idx:02d}.mp3"
         job = tts.Job(text=seg.text, output=mp3, voice=seg.voice, rate=f"{rate:+d}%",
                       pitch=seg.pitch, volume=seg.volume)
@@ -92,6 +93,12 @@ async def synth_segment(seg: Segment, work: Path, idx: int, settings: tts.Settin
             break
         rate = min(max_rate, rate + max(4, int((dur / slot - 1) * 100) + 2))
         log.info("  المقطع %d أطول من مشهده (%.2fث > %.2fث) ← إعادة بسرعة %+d%%", idx, dur, slot, rate)
+    if seg.audio is not None:
+        wav = work / f"seg{idx:02d}.wav"
+        trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,"
+                "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(seg.audio), "-af", trim, "-ar", "44100", "-ac", "1", str(wav)])
+        dur = probe_duration(wav)
 
     if dur > slot:
         tempo = min(max_tempo, dur / slot)
@@ -197,6 +204,7 @@ def load_segments(cfg: dict, duration: float) -> list[Segment]:
             rate=pct(s.get("rate", cfg.get("rate", "+0%"))),
             pitch=tts.normalize_signed(s.get("pitch", cfg.get("pitch", "+0Hz")), "Hz", "pitch"),
             volume=tts.normalize_signed(s.get("volume", cfg.get("volume", "+0%")), "%", "volume"),
+            audio=Path(s["audio"]) if s.get("audio") else None,
         ))
     return segs
 
@@ -244,6 +252,9 @@ def main(argv=None) -> int:
     work.mkdir(parents=True, exist_ok=True)
     try:
         segs = load_segments(cfg, duration)
+        for s in segs:  # مسارات الملفات الجاهزة نسبةً إلى ملف السيناريو
+            if s.audio is not None and not s.audio.is_absolute():
+                s.audio = a.script.parent / s.audio
         log.info("🎙  توليد %d مقطع صوتي (%s)...", len(segs), segs[0].voice)
         asyncio.run(synth_all(segs, work, settings, a.max_rate, a.max_tempo))
 
